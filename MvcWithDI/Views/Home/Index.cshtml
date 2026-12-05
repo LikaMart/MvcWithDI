@@ -1,8 +1,37 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "მთავარი";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-5">@ViewData["Greeting"]</h1>
+    <p class="lead">MVC აპლიკაცია Dependency Injection-ით — წიგნების კატალოგი.</p>
+    <p>კატალოგში ახლა არის <strong>@ViewData["BookCount"]</strong> წიგნი.</p>
+    <a class="btn btn-primary" asp-controller="Books" asp-action="Index">წიგნების ნახვა</a>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Singleton</h5>
+                <p class="card-text"><code>IBookRepository</code> → <code>InMemoryBookRepository</code><br />ერთი ობიექტი მთელ აპლიკაციაზე — წიგნების სია ყველა request-ისთვის საერთოა.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Scoped</h5>
+                <p class="card-text"><code>IBookService</code> → <code>BookService</code><br />ერთი ობიექტი ერთ request-ზე. იღებს Repository-ს და ILogger-ს კონსტრუქტორით.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Transient</h5>
+                <p class="card-text"><code>IGreetingService</code> → <code>GreetingService</code><br />ყოველ inject-ზე ახალი ობიექტი. აბრუნებს მისალმებას დღის მონაკვეთის მიხედვით.</p>
+            </div>
+        </div>
+    </div>
 </div>

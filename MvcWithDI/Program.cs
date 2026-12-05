@@ -1,7 +1,25 @@
+using System.Globalization;
+using MvcWithDI.Repositories;
+using MvcWithDI.Services;
+
+// რიცხვები ყველგან წერტილით (18.50), რომ ფორმის ვალიდაცია სწორად მუშაობდეს
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// ===== Dependency Injection: სერვისების რეგისტრაცია =====
+// Singleton — ერთი ობიექტი მთელ აპლიკაციაზე (მეხსიერებაში შენახული სია)
+builder.Services.AddSingleton<IBookRepository, InMemoryBookRepository>();
+
+// Scoped — ერთი ობიექტი ერთ HTTP request-ზე
+builder.Services.AddScoped<IBookService, BookService>();
+
+// Transient — ყოველ inject-ზე ახალი ობიექტი
+builder.Services.AddTransient<IGreetingService, GreetingService>();
 
 var app = builder.Build();
 
