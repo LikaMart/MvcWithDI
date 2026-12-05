@@ -1,0 +1,20 @@
+@model Book
+@{
+    ViewData["Title"] = "ახალი წიგნი";
+}
+
+<h1>ახალი წიგნი</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <partial name="_BookForm" model="Model" />
+            <button type="submit" class="btn btn-success">დამატება</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">უკან</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

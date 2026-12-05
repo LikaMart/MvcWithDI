@@ -1,0 +1,19 @@
+@model Book
+@{
+    ViewData["Title"] = "წაშლა";
+}
+
+<h1>წაშლა</h1>
+<p>ნამდვილად გსურთ წიგნის წაშლა?</p>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <p class="card-text">@Model.Author, @Model.Year</p>
+    </div>
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">წაშლა</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">გაუქმება</a>
+</form>
