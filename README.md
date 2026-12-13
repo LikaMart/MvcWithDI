@@ -1,19 +1,19 @@
 # MVC With DI (ASP.NET Core)
 
-ASP.NET Core MVC აპლიკაცია Dependency Injection-ით — წიგნების კატალოგი
+ASP.NET Core MVC აპლიკაცია Dependency Injection-ით - წიგნების კატალოგი
 (სია, ძებნა, დამატება, ნახვა, რედაქტირება, წაშლა).
 
 ## MVC
 | ნაწილი | ფაილი |
 |--------|-------|
-| **Model** | `Models/Book.cs` — მონაცემები და ვალიდაცია (`[Required]`, `[Range]`) |
-| **View** | `Views/Books/` — Index, Details, Create, Edit, Delete, `_BookForm` |
+| **Model** | `Models/Book.cs` - მონაცემები და ვალიდაცია (`[Required]`, `[Range]`) |
+| **View** | `Views/Books/` - Index, Details, Create, Edit, Delete, `_BookForm` |
 | **Controller** | `Controllers/BooksController.cs`, `Controllers/HomeController.cs` |
 
 ## Dependency Injection
 ჯაჭვი: `BooksController` → `IBookService` → `IBookRepository`
 
-რეგისტრაცია `Program.cs`-ში — სამივე სიცოცხლის ციკლი:
+რეგისტრაცია `Program.cs`-ში - სამივე სიცოცხლის ციკლი:
 
 ```csharp
 builder.Services.AddSingleton<IBookRepository, InMemoryBookRepository>(); // ერთი ობიექტი მთელ აპზე
@@ -22,7 +22,7 @@ builder.Services.AddTransient<IGreetingService, GreetingService>();      // ყ�
 ```
 
 - `BookService` კონსტრუქტორით იღებს `IBookRepository`-ს და `ILogger<BookService>`-ს.
-- `BooksController` კონსტრუქტორით იღებს `IBookService`-ს — `new` არსად გამოიყენება.
+- `BooksController` კონსტრუქტორით იღებს `IBookService`-ს - `new` არსად გამოიყენება.
 - მონაცემები ინახება მეხსიერებაში (`InMemoryBookRepository`), ამიტომ აპის გადატვირთვისას საწყის სიას უბრუნდება.
   ბაზაზე გადასასვლელად საკმარისია ახალი `IBookRepository` რეალიზაცია და `Program.cs`-ში ერთი ხაზის შეცვლა.
 

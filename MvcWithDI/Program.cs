@@ -12,13 +12,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 // ===== Dependency Injection: სერვისების რეგისტრაცია =====
-// Singleton — ერთი ობიექტი მთელ აპლიკაციაზე (მეხსიერებაში შენახული სია)
+// Singleton - ერთი ობიექტი მთელ აპლიკაციაზე (მეხსიერებაში შენახული სია)
 builder.Services.AddSingleton<IBookRepository, InMemoryBookRepository>();
 
-// Scoped — ერთი ობიექტი ერთ HTTP request-ზე
+// Scoped - ერთი ობიექტი ერთ HTTP request-ზე
 builder.Services.AddScoped<IBookService, BookService>();
 
-// Transient — ყოველ inject-ზე ახალი ობიექტი
+// Transient - ყოველ inject-ზე ახალი ობიექტი
 builder.Services.AddTransient<IGreetingService, GreetingService>();
 
 var app = builder.Build();

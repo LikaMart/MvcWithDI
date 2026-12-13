@@ -3,7 +3,7 @@ using MvcWithDI.Repositories;
 
 namespace MvcWithDI.Services;
 
-// Service-ის კონტრაქტი — ბიზნეს ლოგიკა, რომელსაც Controller იყენებს.
+// Service-ის კონტრაქტი - ბიზნეს ლოგიკა, რომელსაც Controller იყენებს.
 public interface IBookService
 {
     IReadOnlyList<Book> Search(string? query);
@@ -14,7 +14,7 @@ public interface IBookService
 }
 
 // Service იღებს Repository-ს და ILogger-ს კონსტრუქტორით (Constructor Injection).
-// დარეგისტრირებულია როგორც Scoped — ერთი ობიექტი ერთ request-ზე.
+// დარეგისტრირებულია როგორც Scoped - ერთი ობიექტი ერთ request-ზე.
 public class BookService : IBookService
 {
     private readonly IBookRepository _repository;

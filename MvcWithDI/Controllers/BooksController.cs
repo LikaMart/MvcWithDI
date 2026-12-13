@@ -4,7 +4,7 @@ using MvcWithDI.Services;
 
 namespace MvcWithDI.Controllers;
 
-// Controller — იღებს request-ს, იძახებს Service-ს და აბრუნებს View-ს.
+// Controller - იღებს request-ს, იძახებს Service-ს და აბრუნებს View-ს.
 // IBookService-ს თავად არ ქმნის (new), DI container აწვდის კონსტრუქტორით.
 // ჯაჭვი: BooksController -> IBookService -> IBookRepository
 public class BooksController : Controller

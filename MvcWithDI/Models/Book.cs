@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace MvcWithDI.Models;
 
-// Model — წიგნის მონაცემები და ვალიდაციის წესები.
+// Model - წიგნის მონაცემები და ვალიდაციის წესები.
 public class Book
 {
     public int Id { get; set; }
